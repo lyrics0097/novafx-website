@@ -26,7 +26,7 @@ jobs:
         run: |
           rm -rf _dist
           mkdir -p _dist
-          cp -r index.html license.html refund.html privacy.html 404.html styles.css _headers assets _dist/
+          cp -r index.html license.html refund.html privacy.html 404.html styles.css _headers robots.txt sitemap.xml .well-known assets _dist/
           ls -la _dist
 
       - name: Deploy to Cloudflare Pages

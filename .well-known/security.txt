@@ -1,0 +1,5 @@
+Contact: mailto:support@lyrics0097.me
+Expires: 2027-12-02T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://novafx.lyrics0097.me/.well-known/security.txt
+Policy: https://novafx.lyrics0097.me/privacy
