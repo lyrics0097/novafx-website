@@ -121,7 +121,7 @@
     text-decoration-color: var(--ink);
   }
 
-  :where(a, button):focus-visible {
+  :where(a, button, summary):focus-visible {
     outline: 2px solid var(--ink);
     outline-offset: 3px;
     border-radius: var(--radius);
@@ -961,7 +961,111 @@
     line-height: 1.55;
   }
 
-  /* ── 04 / Commercial Support & Policy Disclosure ── */
+  /* ── 04 / Zero-JS Collapsible FAQ (<details>/<summary>) ── */
+  .faq-list {
+    border-block-start: 1px solid var(--line-strong);
+  }
+
+  .faq-item {
+    border-block-end: 1px solid var(--line);
+    transition: background-color 0.14s ease;
+  }
+
+  .faq-item[open] {
+    background-color: var(--surface);
+  }
+
+  .faq-q {
+    display: grid;
+    grid-template-columns: 11.5rem minmax(0, 1fr) 1.5rem;
+    gap: 0.65rem 1.25rem;
+    align-items: baseline;
+    padding-block: 1.05rem;
+    padding-inline: 0.6rem;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+
+  .faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-q:hover {
+    background-color: var(--surface);
+  }
+
+  .faq-cat {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .faq-title {
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+  }
+
+  .faq-toggle {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+    text-align: end;
+    line-height: 1;
+  }
+
+  .faq-toggle::before {
+    content: "+";
+  }
+
+  .faq-item[open] .faq-toggle {
+    color: var(--signal-text);
+  }
+
+  .faq-item[open] .faq-toggle::before {
+    content: "\2212";
+  }
+
+  .faq-a {
+    padding-block: 0 1.25rem;
+    padding-inline: calc(11.5rem + 1.85rem) 2.5rem;
+    color: var(--ink-secondary);
+    font-size: 0.91rem;
+    line-height: 1.68;
+  }
+
+  .faq-a p {
+    max-width: 72ch;
+  }
+
+  .faq-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.25rem;
+    margin-block-start: 0.85rem;
+  }
+
+  @media (max-width: 780px) {
+    .faq-q {
+      grid-template-columns: minmax(0, 1fr) 1.5rem;
+      gap: 0.3rem 0.75rem;
+      padding-inline: 0.25rem;
+    }
+    .faq-cat {
+      grid-column: 1 / -1;
+    }
+    .faq-a {
+      padding-inline: 0.25rem;
+    }
+  }
+
+  /* ── 05 / Commercial Support & Policy Disclosure ── */
   .dual-ledger {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
