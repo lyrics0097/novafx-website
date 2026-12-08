@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>NovaFX 视效工坊 / NovaFX Lab · 原创程序化配乐与电影级音效试听</title>
+  <meta name="description" content="NovaFX 视效工坊（NovaFX Lab）原创程序化科幻配乐与电影级音效代表作公开试听页。100% 程序化数学物理与数字信号合成原创，自有完整版权。">
+  <link rel="canonical" href="https://novafx.lyrics0097.me/audio-demo/">
+  <link rel="icon" type="image/webp" href="/assets/logo.webp">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .demo-hero-sub {
+      margin-block-start: 0.7rem;
+      color: var(--ink-secondary);
+      font-size: 0.98rem;
+      max-width: 64ch;
+      line-height: 1.65;
+    }
+
+    .demo-group {
+      margin-block-start: 2.25rem;
+    }
+
+    .demo-group:first-of-type {
+      margin-block-start: 0;
+    }
+
+    .demo-group-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding-block-end: 0.75rem;
+      border-block-end: 1px solid var(--line-strong);
+      margin-block-end: 1rem;
+    }
+
+    .demo-group-title {
+      font-size: 1.12rem;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .demo-group-code {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--signal-text);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .track-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .track-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .track-card:hover {
+      background: var(--surface-hover);
+      border-color: var(--line-strong);
+    }
+
+    .track-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem 1.2rem;
+    }
+
+    .track-id {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--signal-text);
+      margin-block-end: 0.3rem;
+    }
+
+    .track-name-zh {
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .track-name-en {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      margin-block-start: 0.18rem;
+    }
+
+    .track-duration {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.78rem;
+      color: var(--ink);
+      background: var(--surface-well);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.22rem 0.55rem;
+      white-space: nowrap;
+    }
+
+    .track-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-block: 0.8rem 0.85rem;
+    }
+
+    .track-tag {
+      font-size: 0.77rem;
+      color: var(--ink-secondary);
+      background: var(--surface-well);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.16rem 0.5rem;
+    }
+
+    .track-player {
+      display: block;
+      width: 100%;
+      height: 40px;
+      border-radius: var(--radius);
+      color-scheme: dark;
+    }
+
+    .track-rights {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+      margin-block-start: 0.7rem;
+      padding-block-start: 0.65rem;
+      border-block-start: 1px solid var(--line);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .track-rights strong {
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .track-spec {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .demo-notice {
+      margin-block-start: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要内容 / Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <img class="brand-logo" src="/assets/logo.webp" alt="NovaFX Lab mark" width="26" height="26">
+        <span class="brand-name">NovaFX Lab</span>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-sub">NovaFX 视效工坊</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="/">官网首页 / Catalog</a></li>
+          <li><a href="/audio-demo/" aria-current="page">音频试听 / Audio Demo</a></li>
+          <li><a href="/license.html">授权协议 / License</a></li>
+          <li><a href="/privacy.html">隐私声明 / Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="legal-hero">
+      <div class="container-narrow">
+        <span class="section-index">Official Audition Reel &middot; 原创代表作公开试听页</span>
+        <h1>NovaFX 视效工坊 / NovaFX Lab · 原创程序化配乐与电影级音效试听</h1>
+        <p class="demo-hero-sub">
+          Original Procedural Sci-Fi Scores &amp; Cinematic Sound Effects Audition.
+          本页精选 2 首原创科幻配乐与 3 条电影级科幻音效代表作（轻量 128 kbps MP3 在线直连试听），全部由本工坊基于数学物理建模与数字信号处理（DSP）自主编写合成器从零生成，母带为 48 kHz 无损立体声 WAV，自有完整版权。
+        </p>
+        <div class="legal-meta">
+          <span><strong>创作方 / Studio:</strong> NovaFX 视效工坊 / NovaFX Lab</span>
+          <span><strong>版权声明 / Rights:</strong> 100% 程序化数学物理与数字信号合成原创 · 自有完整版权</span>
+          <span><strong>联系 / Contact:</strong> <!--email_off--><a href="mailto:support@lyrics0097.me">support@lyrics0097.me</a><!--/email_off--></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="legal-body">
+      <div class="container-narrow">
+
+        <div class="demo-group" aria-labelledby="group-bgm">
+          <div class="demo-group-head">
+            <h2 id="group-bgm" class="demo-group-title">一、原创科幻配乐代表作 / Original Sci-Fi Scores</h2>
+            <span class="demo-group-code">02 Tracks &middot; Procedural DSP</span>
+          </div>
+
+          <div class="track-list">
+            <article class="track-card">
+              <div class="track-top">
+                <div>
+                  <span class="track-id">BGM 01 &middot; 科幻氛围配乐</span>
+                  <h3 class="track-name-zh">深空星云航行</h3>
+                  <p class="track-name-en">Deep Nebula Voyage</p>
+                </div>
+                <span class="track-duration">00:24.0</span>
+              </div>
+              <div class="track-tags">
+                <span class="track-tag">科幻氛围配乐 / Sci-Fi Ambient Score</span>
+                <span class="track-tag">深空探索 / Deep Space</span>
+                <span class="track-tag">宣传片与科普纪录片</span>
+              </div>
+              <audio class="track-player" controls preload="metadata" controlsList="nodownload">
+                <source src="/assets/audio-demo/bgm_01_deep_nebula_voyage.mp3" type="audio/mpeg">
+                您的浏览器不支持原生 HTML5 音频播放。
+              </audio>
+              <div class="track-rights">
+                <span><strong>权属声明：</strong>100% 程序化数学物理与数字信号合成原创 · 自有完整版权</span>
+                <span class="track-spec">Master: 48 kHz / 24-bit Stereo WAV</span>
+              </div>
+            </article>
+
+            <article class="track-card">
+              <div class="track-top">
+                <div>
+                  <span class="track-id">BGM 02 &middot; 史诗预告配乐</span>
+                  <h3 class="track-name-zh">超新星弦乐渐强</h3>
+                  <p class="track-name-en">Supernova Strings Rise</p>
+                </div>
+                <span class="track-duration">00:20.0</span>
+              </div>
+              <div class="track-tags">
+                <span class="track-tag">电影预告配乐 / Cinematic Trailer Score</span>
+                <span class="track-tag">合成弦乐推进 / Procedural Synth Strings</span>
+                <span class="track-tag">宏大情绪递增</span>
+              </div>
+              <audio class="track-player" controls preload="metadata" controlsList="nodownload">
+                <source src="/assets/audio-demo/bgm_02_supernova_strings_rise.mp3" type="audio/mpeg">
+                您的浏览器不支持原生 HTML5 音频播放。
+              </audio>
+              <div class="track-rights">
+                <span><strong>权属声明：</strong>100% 程序化数学物理与数字信号合成原创 · 自有完整版权</span>
+                <span class="track-spec">Master: 48 kHz Stereo PCM WAV</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="demo-group" aria-labelledby="group-sfx">
+          <div class="demo-group-head">
+            <h2 id="group-sfx" class="demo-group-title">二、电影级科幻音效代表作 / Cinematic Sci-Fi SFX</h2>
+            <span class="demo-group-code">03 Tracks &middot; 48 kHz / 24-bit Master</span>
+          </div>
+
+          <div class="track-list">
+            <article class="track-card">
+              <div class="track-top">
+                <div>
+                  <span class="track-id">SFX 01 &middot; 次低频重击</span>
+                  <h3 class="track-name-zh">超低频宇宙冲击</h3>
+                  <p class="track-name-en">Cosmic Sub Drop Boom</p>
+                </div>
+                <span class="track-duration">00:03.8</span>
+              </div>
+              <div class="track-tags">
+                <span class="track-tag">电影预告重击 / Cinematic Sub-Bass Impact</span>
+                <span class="track-tag">低频冲击波 / Shockwave Hit</span>
+                <span class="track-tag">片头定版与大场景转场</span>
+              </div>
+              <audio class="track-player" controls preload="metadata" controlsList="nodownload">
+                <source src="/assets/audio-demo/sfx_01_cosmic_sub_drop_boom.mp3" type="audio/mpeg">
+                您的浏览器不支持原生 HTML5 音频播放。
+              </audio>
+              <div class="track-rights">
+                <span><strong>权属声明：</strong>100% 程序化数学物理与数字信号合成原创 · 自有完整版权</span>
+                <span class="track-spec">Master: 48 kHz / 24-bit Stereo WAV</span>
+              </div>
+            </article>
+
+            <article class="track-card">
+              <div class="track-top">
+                <div>
+                  <span class="track-id">SFX 02 &middot; 预告上升爆发</span>
+                  <h3 class="track-name-zh">超新星上升冲击</h3>
+                  <p class="track-name-en">Supernova Riser Impact</p>
+                </div>
+                <span class="track-duration">00:04.8</span>
+              </div>
+              <div class="track-tags">
+                <span class="track-tag">张力上升冲击 / Trailer Riser &amp; Impact</span>
+                <span class="track-tag">科幻高能转场 / Sci-Fi Transition</span>
+                <span class="track-tag">影视后期与游戏动画</span>
+              </div>
+              <audio class="track-player" controls preload="metadata" controlsList="nodownload">
+                <source src="/assets/audio-demo/sfx_02_supernova_riser_impact.mp3" type="audio/mpeg">
+                您的浏览器不支持原生 HTML5 音频播放。
+              </audio>
+              <div class="track-rights">
+                <span><strong>权属声明：</strong>100% 程序化数学物理与数字信号合成原创 · 自有完整版权</span>
+                <span class="track-spec">Master: 48 kHz / 24-bit Stereo WAV</span>
+              </div>
+            </article>
+
+            <article class="track-card">
+              <div class="track-top">
+                <div>
+                  <span class="track-id">SFX 03 &middot; 无缝循环环境底噪</span>
+                  <h3 class="track-name-zh">深空真空无缝循环氛围</h3>
+                  <p class="track-name-en">Deep Space Vacuum Drone (Seamless Loop)</p>
+                </div>
+                <span class="track-duration">00:10.0</span>
+              </div>
+              <div class="track-tags">
+                <span class="track-tag">无缝循环底噪 / Seamless Ambient Loop</span>
+                <span class="track-tag">深空真空氛围 / Deep Space Drone</span>
+                <span class="track-tag">影视场景与舞台大屏铺底</span>
+              </div>
+              <audio class="track-player" controls preload="metadata" controlsList="nodownload">
+                <source src="/assets/audio-demo/sfx_03_deep_space_vacuum_drone_loop.mp3" type="audio/mpeg">
+                您的浏览器不支持原生 HTML5 音频播放。
+              </audio>
+              <div class="track-rights">
+                <span><strong>权属声明：</strong>100% 程序化数学物理与数字信号合成原创 · 自有完整版权</span>
+                <span class="track-spec">Master: 48 kHz / 24-bit Stereo WAV</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="policy-callout demo-notice">
+          <strong>原创性与母带交付说明 / Originality &amp; Master Delivery Note：</strong>
+          本试听页仅提供轻量化 <span class="code-chip">128 kbps MP3</span> 预览流以便审核与快速试听；正式发行及各授权平台交付版本均为未压缩的 <span class="code-chip">48 kHz Stereo PCM WAV</span> 高解析度母带。所有音频均由 NovaFX 视效工坊（NovaFX Lab）通过自研数学物理与数字信号处理（DSP）程序独立合成，不含任何第三方采样或受保护录音切片，权属清晰完整。
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Legal and Contact">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="/">
+            <img class="brand-logo" src="/assets/logo.webp" alt="NovaFX Lab mark" width="26" height="26" loading="lazy">
+            <span class="brand-name">NovaFX Lab</span>
+          </a>
+          <p class="footer-desc">NovaFX 视效工坊 &middot; 100% Procedural Code &amp; First-Principles DSP Synthesis.</p>
+        </div>
+        <nav aria-label="Legal Policies">
+          <ul class="footer-links">
+            <li><a href="/">Catalog</a></li>
+            <li><a href="/audio-demo/">Audio Demo</a></li>
+            <li><a href="/license.html">License</a></li>
+            <li><a href="/refund.html">Refund Policy</a></li>
+            <li><a href="/privacy.html">Privacy</a></li>
+            <li><!--email_off--><a href="mailto:support@lyrics0097.me">support@lyrics0097.me</a><!--/email_off--></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 NovaFX Lab (Independent Digital Creator Studio). All rights reserved.</span>
+        <span>Static Delivery via Cloudflare Pages</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
